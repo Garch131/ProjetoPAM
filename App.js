@@ -1,11 +1,20 @@
+import {useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Image, Button, TextInput } from 'react-native';
+
 
 export default function App() {
+
+  const [nome, setNome] = useState("Não")
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text>NOME : </Text>
+      <TextInput
+        style={{border:'1px solid black', width:'100%', margin:'5px', fontSize:'20px'}}
+        onChangeText={(x)=>{setNome(x)}}
+      />
+      <Text>Nome Digitado: { nome }</Text>
     </View>
   );
 }
